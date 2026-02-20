@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar - MemorEase</title>
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Link to Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Sidebar Navigation -->
+<aside class="sidebar">
+    <div class="brand">
+        <i class="ph ph-brain"></i> MemorEase
+    </div>
+    <ul class="nav-links">
+        <li>
+            <a href="dashboard.html" class="nav-link">
+                <i class="ph ph-house"></i> Home
+            </a>
+        </li>
+        <li>
+            <a href="topics.html" class="nav-link">
+                <i class="ph ph-books"></i> Topics
+            </a>
+        </li>
+        <li>
+            <a href="calendar.html" class="nav-link active">
+                <i class="ph ph-calendar"></i> Calendar
+            </a>
+        </li>
+        <li>
+            <a href="profile.html" class="nav-link">
+                <i class="ph ph-gear"></i> Settings
+            </a>
+        </li>
+    </ul>
+    <button onclick="logout()" class="btn btn-outline" style="border:0; color:var(--danger); margin-top: auto;">
+        <i class="ph ph-sign-out"></i> Logout
+    </button>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content">
+    <div style="margin-bottom: 2rem;">
+        <h1>Revision Calendar</h1>
+        <p class="subtitle">Visualize your upcoming study schedule.</p>
+    </div>
+
+    <div class="card">
+        <!-- Days of Week Header -->
+        <div style="display:grid; grid-template-columns:repeat(7,1fr); text-align:center; font-weight:bold; margin-bottom:1rem; color:var(--secondary); font-size:0.9rem;">
+            <div>Sun</div>
+            <div>Mon</div>
+            <div>Tue</div>
+            <div>Wed</div>
+            <div>Thu</div>
+            <div>Fri</div>
+            <div>Sat</div>
+        </div>
+
+        <!-- Calendar Grid (Populated by script.js) -->
+        <div id="cal-grid" class="calendar-grid">
+            <!-- Javascript will insert days here automatically -->
+        </div>
+
+        <!-- Legend -->
+        <div style="margin-top:1.5rem; display:flex; gap:1.5rem; font-size:0.85rem; color:var(--secondary);">
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+                <span class="cal-dot" style="background:var(--danger)"></span> Heavy Load
+            </div>
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+                <span class="cal-dot" style="background:var(--warning)"></span> Light Load
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Connect Logic -->
+<script src="script.js"></script>
+</body>
+</html>

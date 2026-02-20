@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Topic - MemorEase</title>
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Link to Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Sidebar Navigation -->
+<aside class="sidebar">
+    <div class="brand">
+        <i class="ph ph-brain"></i> MemorEase
+    </div>
+    <ul class="nav-links">
+        <li>
+            <a href="dashboard.html" class="nav-link">
+                <i class="ph ph-house"></i> Home
+            </a>
+        </li>
+        <li>
+            <a href="topics.html" class="nav-link">
+                <i class="ph ph-books"></i> Topics
+            </a>
+        </li>
+        <li>
+            <a href="add-topic.html" class="nav-link active">
+                <i class="ph ph-plus-circle"></i> Add New
+            </a>
+        </li>
+        <li>
+            <a href="calendar.html" class="nav-link">
+                <i class="ph ph-calendar"></i> Calendar
+            </a>
+        </li>
+        <li>
+            <a href="profile.html" class="nav-link">
+                <i class="ph ph-gear"></i> Settings
+            </a>
+        </li>
+    </ul>
+    <button onclick="logout()" class="btn btn-outline" style="border:0; color:var(--danger); margin-top: auto;">
+        <i class="ph ph-sign-out"></i> Logout
+    </button>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content">
+    <div style="margin-bottom: 2rem;">
+        <h1>Add New Topic</h1>
+        <p class="subtitle">Log a study session to track your retention.</p>
+    </div>
+
+    <div class="card" style="max-width: 600px;">
+        <form onsubmit="saveTopic(event)">
+
+            <!-- Topic Name Input -->
+            <div class="input-group">
+                <label for="topic-name">Topic Name</label>
+                <input type="text" id="topic-name" placeholder="e.g. Bernoulli's Theorem" required>
+            </div>
+
+            <!-- Date Input (CRITICAL FOR DEMO) -->
+            <div class="input-group">
+                <label for="date-studied">Date Studied</label>
+                <input type="date" id="date-studied" required>
+                <p style="font-size: 0.8rem; color: var(--secondary); margin-top: 0.5rem;">
+                    <i class="ph ph-info"></i> <b>Pro Tip:</b> Select a date 10+ days ago to test the "Weak" memory status.
+                </p>
+            </div>
+
+            <!-- Subject Selection -->
+            <div class="input-group">
+                <label for="subject">Subject</label>
+                <select id="subject" required>
+                    <option value="" disabled selected>Select a subject</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="CAT-1 Portions">CAT-1 Portions</option>
+                </select>
+            </div>
+
+            <!-- Confidence Level -->
+            <div class="input-group">
+                <label for="confidence">Initial Confidence</label>
+                <select id="confidence" required>
+                    <option value="High">High (I know it well)</option>
+                    <option value="Medium">Medium (I understand concepts)</option>
+                    <option value="Low">Low (I struggled)</option>
+                </select>
+            </div>
+
+            <!-- Actions -->
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <a href="dashboard.html" class="btn btn-outline" style="flex: 1; text-align: center;">Cancel</a>
+                <button type="submit" class="btn btn-primary" style="flex: 2;">Save to Memory</button>
+            </div>
+
+        </form>
+    </div>
+</main>
+
+<!-- Connect Logic -->
+<script src="script.js"></script>
+</body>
+</html>

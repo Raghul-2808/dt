@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Topics - MemorEase</title>
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Link to Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Sidebar Navigation -->
+<aside class="sidebar">
+    <div class="brand">
+        <i class="ph ph-brain"></i> MemorEase
+    </div>
+    <ul class="nav-links">
+        <li>
+            <a href="dashboard.html" class="nav-link">
+                <i class="ph ph-house"></i> Home
+            </a>
+        </li>
+        <li>
+            <a href="topics.html" class="nav-link active">
+                <i class="ph ph-books"></i> Topics
+            </a>
+        </li>
+        <li>
+            <a href="add-topic.html" class="nav-link">
+                <i class="ph ph-plus-circle"></i> Add New
+            </a>
+        </li>
+        <li>
+            <a href="calendar.html" class="nav-link">
+                <i class="ph ph-calendar"></i> Calendar
+            </a>
+        </li>
+        <li>
+            <a href="profile.html" class="nav-link">
+                <i class="ph ph-gear"></i> Settings
+            </a>
+        </li>
+    </ul>
+    <button onclick="logout()" class="btn btn-outline" style="border:0; color:var(--danger); margin-top: auto;">
+        <i class="ph ph-sign-out"></i> Logout
+    </button>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content">
+    <div style="margin-bottom: 2rem;">
+        <h1>All Topics</h1>
+        <p class="subtitle">Manage everything you've studied.</p>
+    </div>
+
+    <div class="card">
+        <!-- Search Bar -->
+        <div class="input-group" style="margin-bottom: 1.5rem;">
+            <label for="search-input">Find a topic</label>
+            <div style="position: relative;">
+                <input type="text" id="search-input" placeholder="Search by name..." style="padding-left: 2.5rem;">
+                <i class="ph ph-magnifying-glass" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--secondary);"></i>
+            </div>
+        </div>
+
+        <!-- List Container (Populated by script.js) -->
+        <div id="all-topics-list">
+            <!-- Topics will appear here dynamically -->
+        </div>
+    </div>
+</main>
+
+<!-- Connect Logic -->
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - MemorEase</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+<div class="auth-container">
+  <div class="auth-card card">
+    <div class="brand" style="justify-content: center; margin-bottom: 1rem;">
+      <i class="ph ph-brain" style="font-size: 2.5rem; color: var(--primary);"></i>
+      <h1 style="font-size: 1.8rem;">MemorEase</h1>
+    </div>
+    <p style="text-align: center; color: var(--secondary); margin-bottom: 2rem;">
+      Master your memory with SM-2 science.
+    </p>
+
+    <form onsubmit="handleLogin(event)">
+      <div class="input-group">
+        <label for="login-email">Email Address</label>
+        <input type="email" id="login-email" placeholder="name@example.com" required>
+      </div>
+
+      <div class="input-group">
+        <label for="login-pass">Password</label>
+        <input type="password" id="login-pass" placeholder="••••••••" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem; padding: 0.8rem;">
+        Sign In
+      </button>
+    </form>
+
+    <div style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem;">
+      <span style="color: var(--secondary);">Don't have an account?</span>
+      <a href="#" style="color: var(--primary); font-weight: 600; text-decoration: none;"> Create one</a>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

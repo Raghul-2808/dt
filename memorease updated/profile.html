@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - MemorEase</title>
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Link to Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Sidebar Navigation -->
+<aside class="sidebar">
+    <div class="brand">
+        <i class="ph ph-brain"></i> MemorEase
+    </div>
+    <ul class="nav-links">
+        <li>
+            <a href="dashboard.html" class="nav-link">
+                <i class="ph ph-house"></i> Home
+            </a>
+        </li>
+        <li>
+            <a href="topics.html" class="nav-link">
+                <i class="ph ph-books"></i> Topics
+            </a>
+        </li>
+        <li>
+            <a href="calendar.html" class="nav-link">
+                <i class="ph ph-calendar"></i> Calendar
+            </a>
+        </li>
+        <li>
+            <a href="profile.html" class="nav-link active">
+                <i class="ph ph-gear"></i> Settings
+            </a>
+        </li>
+    </ul>
+    <button onclick="logout()" class="btn btn-outline" style="border:0; color:var(--danger); margin-top: auto;">
+        <i class="ph ph-sign-out"></i> Logout
+    </button>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content">
+    <div style="margin-bottom: 2rem;">
+        <h1>Settings</h1>
+        <p class="subtitle">Manage your app preferences and data.</p>
+    </div>
+
+    <!-- User Profile Card (Static for now, displayed from local storage logic) -->
+    <div class="card" style="max-width: 600px;">
+        <div style="display:flex; align-items:center; gap:1rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border);">
+            <div style="width: 60px; height: 60px; background: #e2e8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--secondary);">
+                <i class="ph ph-user"></i>
+            </div>
+            <div>
+                <h3 id="user-name-display" style="margin-bottom: 0.25rem;">Student</h3>
+                <p style="color: var(--secondary); font-size: 0.9rem;">Logged In</p>
+            </div>
+        </div>
+
+        <!-- Appearance Section -->
+        <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">Appearance</h3>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; padding: 1rem; background: var(--bg-body); border-radius: var(--radius); border: 1px solid var(--border);">
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+                <i class="ph ph-moon" style="font-size: 1.5rem; color: var(--text-main);"></i>
+                <div>
+                    <span style="display:block; font-weight: 600;">Choose your Mode</span>
+                    <span style="font-size: 0.85rem; color: var(--secondary);">Switch between light and dark themes</span>
+                </div>
+            </div>
+            <button onclick="toggleTheme()" class="btn btn-outline">Toggle</button>
+        </div>
+
+        <!-- Data Management Section -->
+        <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">Data Management</h3>
+        <div style="padding: 1rem; background: var(--bg-body); border-radius: var(--radius); border: 1px solid var(--border);">
+            <p style="color:var(--secondary); font-size:0.9rem; margin-bottom:1rem;">
+                Backup your study topics locally or transfer them to another device.
+            </p>
+            <div style="display:flex; gap:1rem; flex-wrap: wrap;">
+                <button onclick="exportData()" class="btn btn-primary" style="flex: 1;">
+                    <i class="ph ph-download-simple"></i> Export Data
+                </button>
+
+                <!-- Hidden File Input for Import -->
+                <label class="btn btn-outline" style="cursor:pointer; flex: 1; text-align:center;">
+                    <i class="ph ph-upload-simple"></i> Import Data
+                    <input type="file" onchange="importData(this)" style="display:none" accept=".json">
+                </label>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Connect Logic -->
+<script src="script.js"></script>
+</body>
+</html>

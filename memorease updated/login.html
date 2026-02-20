@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MemorEase</title>
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Link to Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+
+<div class="auth-box">
+    <!-- Logo / Brand -->
+    <div class="brand" style="justify-content: center; margin-bottom: 1.5rem;">
+        <i class="ph ph-brain"></i> MemorEase
+    </div>
+
+    <h2 style="text-align: center; margin-bottom: 0.5rem;">Welcome Back</h2>
+    <p style="text-align: center; color: var(--secondary); margin-bottom: 2rem;">Login to continue your learning journey.</p>
+
+    <!-- Login Form -->
+    <!-- Calls handleLogin() from script.js -->
+    <form onsubmit="handleLogin(event)">
+
+        <div class="input-group">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" placeholder="student@university.edu" required>
+        </div>
+
+        <div class="input-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+    </form>
+
+    <!-- Signup Link -->
+    <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--secondary);">
+        Don't have an account? <a href="signup.html" style="color: var(--primary); font-weight: 600;">Sign Up</a>
+    </p>
+</div>
+
+<!-- Connect Logic -->
+<script src="script.js"></script>
+</body>
+</html>

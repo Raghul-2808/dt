@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topic Details - MemorEase</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand"><i class="ph ph-brain"></i> MemorEase</div>
+  <ul class="nav-links">
+    <li><a href="dashboard.html" class="nav-link"><i class="ph ph-house"></i> Home</a></li>
+    <li><a href="topics.html" class="nav-link active"><i class="ph ph-books"></i> Topics</a></li>
+    <li><a href="add-topic.html" class="nav-link"><i class="ph ph-plus-circle"></i> Add New</a></li>
+    <li><a href="calendar.html" class="nav-link"><i class="ph ph-calendar"></i> Calendar</a></li>
+    <li><a href="profile.html" class="nav-link"><i class="ph ph-gear"></i> Settings</a></li>
+  </ul>
+  <button onclick="logout()" class="btn btn-outline" style="border:0; color:var(--danger); margin-top: auto;">
+    <i class="ph ph-sign-out"></i> Logout
+  </button>
+</aside>
+
+<main class="main-content">
+  <div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: flex-start;">
+    <div>
+      <h1 id="det-name" style="margin-bottom: 0.5rem;">Topic Name</h1>
+      <p id="det-subject" class="subtitle" style="color: var(--primary); font-weight: 600;">Subject Name</p>
+    </div>
+    <button onclick="window.location.href='topics.html'" class="btn btn-outline">
+      <i class="ph ph-arrow-left"></i> Back to Topics
+    </button>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+      <i class="ph ph-notebook" style="color: var(--primary);"></i> Study Notes
+    </h3>
+    <hr style="margin-bottom: 1.5rem; border: 0; border-top: 1px solid var(--border);">
+    <div id="det-notes" style="line-height: 1.8; white-space: pre-wrap; color: var(--text-main); font-size: 1.05rem;">
+      Loading your notes...
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom: 1.5rem;">Memory Boosters</h3>
+    <div id="revise-btn" style="margin-bottom: 2rem;">
+    </div>
+
+    <div style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
+      <button id="btn-flash" class="btn btn-ai">
+        <i class="ph ph-sparkle"></i> Generate AI Flashcards from Notes
+      </button>
+      <div id="ai-loading" class="loader"></div>
+      <div id="flashcard-area" style="margin-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;"></div>
+    </div>
+  </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
